@@ -1,25 +1,321 @@
-<!doctype html>
-<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Água Justa — Privacidade e segurança</title>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B3D91">
+<title>Água Justa — Formulário Universal</title>
+
 <style>
-body{font-family:Arial,sans-serif;background:#102d46;color:#f4f9fc;margin:0;padding:20px}
-main{max-width:620px;margin:auto;background:#123a55;padding:22px;border-radius:16px}
-h1{color:#fff} h2{color:#bfe6ff} p,li{line-height:1.55}
-.box{background:#194563;padding:15px;border-radius:12px;margin:12px 0;border-left:6px solid #55a6cf}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#0B3D91;color:#fff;font-weight:bold;font-size:16px}
-</style></head><body><main>
-<h1>🔒 Privacidade e segurança — Água Justa</h1>
-<div class="box"><b>Projeto independente.</b><br>O Água Justa não é a concessionária, órgão público, banco ou escritório de advocacia.</div>
-<h2>O que o formulário online faz</h2>
-<p>O formulário de solicitação foi desenhado para gerar um documento no próprio aparelho do usuário. Nesta versão, os dados digitados no formulário não são enviados automaticamente para o Água Justa e não são cadastrados em um banco de dados do projeto.</p>
-<h2>Dados necessários</h2>
-<p>Informe somente os dados necessários para identificar e fundamentar a solicitação. Revise o documento antes de salvá-lo ou enviá-lo.</p>
-<h2>O que nunca informar</h2>
-<ul><li>senha de banco ou de aplicativo;</li><li>código recebido por SMS ou aplicativo;</li><li>senha do gov.br;</li><li>número de cartão e código de segurança;</li><li>chaves ou códigos de autenticação.</li></ul>
-<h2>Antes de enviar qualquer documento</h2>
-<p>Confira se o endereço do site é realmente o canal oficial da instituição. Desconfie de pedidos de pagamento, urgência artificial ou promessa de liberar benefício mediante transferência.</p>
-<h2>LGPD</h2>
-<p>O projeto adota, nesta funcionalidade, o princípio de minimização: pedir somente o necessário para a finalidade informada. Caso uma futura versão passe a armazenar dados pessoais, a política deverá ser atualizada antes dessa mudança, com informação clara sobre finalidade, base legal, retenção, segurança e direitos do titular.</p>
-<div class="box"><b>Importante:</b> esta página é uma explicação operacional de privacidade e segurança do projeto e não substitui aconselhamento jurídico.</div>
-<button onclick="history.back()">⬅️ Voltar</button>
-</main></body></html>
+*{box-sizing:border-box}
+
+body{
+ margin:0;padding:16px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(180deg,#071b2c,#102d46);
+ color:#f4f9fc;
+}
+
+main{max-width:760px;margin:auto}
+
+header{text-align:center;padding:15px 5px 22px}
+.marca{font-size:36px}
+h1{font-size:27px;margin:8px 0}
+.sub{color:#c3d6e3;line-height:1.5}
+
+.box{
+ background:#194563;
+ border-left:5px solid #55a6cf;
+ padding:15px;border-radius:12px;
+ margin:15px 0;line-height:1.5;
+}
+
+label{
+ display:block;font-weight:bold;
+ margin:15px 0 7px;
+}
+
+input,select,textarea{
+ width:100%;padding:13px;
+ border:1px solid #7895a8;
+ border-radius:9px;
+ font-size:16px;
+ background:#fff;color:#172b3a;
+}
+
+textarea{min-height:115px;resize:vertical}
+
+button,.botao{
+ display:block;width:100%;
+ padding:14px;margin-top:14px;
+ border:0;border-radius:10px;
+ background:#168447;color:white;
+ font-size:16px;font-weight:bold;
+ text-align:center;text-decoration:none;
+ cursor:pointer;
+}
+
+.sec{background:#334155}
+
+small{color:#c3d6e3;line-height:1.5}
+
+#documento{display:none}
+
+@media print{
+ @page{size:A4;margin:20mm}
+ body{background:white;color:#111;padding:0}
+ #formulario,header,.navegacao{display:none!important}
+ #documento{display:block!important}
+ #documento h1{text-align:center;font-size:20px}
+ #documento h2{font-size:17px;margin-top:25px}
+ #documento p{font-size:12pt;line-height:1.6}
+ .assinatura{margin-top:65px}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+ <div class="marca">💧⚖️</div>
+ <h1>Requerimento Online</h1>
+ <p class="sub">
+ Instituto Água Justa — informação, direitos,
+ saneamento e dignidade.
+ </p>
+</header>
+
+<div id="formulario">
+
+<section class="box">
+<strong>Como funciona?</strong><br>
+Escolha o requerimento, preencha as informações
+e gere seu documento. Você poderá imprimir ou
+salvar em PDF pelo próprio aparelho.
+<br><br>
+<strong>Importante:</strong> confira todos os dados
+antes de encaminhar à instituição responsável.
+</section>
+
+<form id="form">
+
+<label for="tipo">1. Tipo de requerimento *</label>
+<select id="tipo" required>
+<option value="">Selecione uma solicitação</option>
+<option>AJ-RQ-001 — Revisão de fatura</option>
+<option>AJ-RQ-002 — Revisão de consumo medido/faturado</option>
+<option>AJ-RQ-003 — Verificação de leitura</option>
+<option>AJ-RQ-004 — Aferição do hidrômetro</option>
+<option>AJ-RQ-005 — Correção cadastral</option>
+<option>AJ-RQ-006 — Categoria e quantidade de economias</option>
+<option>AJ-RQ-007 — Cobrança de esgoto</option>
+<option>AJ-RQ-008 — Consumo atípico/vazamento</option>
+<option>AJ-RQ-009 — Crédito/restituição</option>
+<option>AJ-RQ-010 — Reanálise de resposta</option>
+<option>AJ-RQ-011 — Segunda análise</option>
+<option>AJ-RQ-012 — Detalhamento da fatura</option>
+<option>AJ-RQ-013 — Histórico de consumo</option>
+<option>AJ-RQ-014 — Regularização cadastral específica</option>
+<option>AJ-RQ-015 — Inspeção/vistoria</option>
+<option>AJ-RQ-016 — Resultado/registro de serviço</option>
+</select>
+
+<label for="nome">2. Nome completo *</label>
+<input id="nome" required maxlength="150"
+ placeholder="Nome do consumidor">
+
+<label for="cpf">3. CPF</label>
+<input id="cpf" maxlength="14"
+ placeholder="000.000.000-00">
+
+<label for="endereco">4. Endereço completo *</label>
+<input id="endereco" required maxlength="250"
+ placeholder="Rua, número, bairro, cidade e CEP">
+
+<label for="ligacao">5. Número da ligação ou RGI</label>
+<input id="ligacao" maxlength="60"
+ placeholder="Número de identificação da conta">
+
+<label for="telefone">6. Telefone para contato</label>
+<input id="telefone" maxlength="30"
+ placeholder="Telefone">
+
+<label for="email">7. E-mail</label>
+<input id="email" type="email" maxlength="150"
+ placeholder="seuemail@exemplo.com">
+
+<label for="fatura">8. Número da fatura ou referência</label>
+<input id="fatura" maxlength="80"
+ placeholder="Número ou mês de referência">
+
+<label for="data">9. Data da solicitação *</label>
+<input id="data" type="date" required>
+
+<label for="problema">10. Descreva o problema *</label>
+<textarea id="problema" required maxlength="4000"
+ placeholder="Explique o que aconteceu, os valores envolvidos, datas e informações relevantes."></textarea>
+
+<label for="pedido">11. O que você está solicitando? *</label>
+<textarea id="pedido" required maxlength="2500"
+ placeholder="Descreva o que deseja que a concessionária analise ou providencie."></textarea>
+
+<label for="anexos">12. Documentos que pretende anexar</label>
+<textarea id="anexos" maxlength="1500"
+ placeholder="Ex.: cópia da fatura, fotografias, comprovantes, protocolos."></textarea>
+
+<section class="box">
+<strong>Declaração do consumidor</strong>
+<p>
+Declaro que as informações fornecidas neste
+requerimento correspondem ao meu conhecimento
+e que os documentos apresentados serão utilizados
+para fundamentar a solicitação.
+</p>
+</section>
+
+<button type="submit">
+📄 Gerar requerimento
+</button>
+
+</form>
+
+<div class="navegacao">
+<a class="botao sec" href="privacidade.html">
+🔒 Privacidade e segurança
+</a>
+<a class="botao sec" href="index.html">
+⬅️ Voltar aos requerimentos
+</a>
+</div>
+
+</div>
+
+<section id="documento">
+<h1>INSTITUTO ÁGUA JUSTA ⚖️💧</h1>
+<p style="text-align:center">
+REQUERIMENTO ADMINISTRATIVO
+</p>
+
+<h2 id="titulo"></h2>
+
+<p><strong>À instituição responsável pelo serviço de saneamento</strong></p>
+
+<h2>IDENTIFICAÇÃO DO REQUERENTE</h2>
+<div id="identificacao"></div>
+
+<h2>DESCRIÇÃO DOS FATOS</h2>
+<p id="fatos"></p>
+
+<h2>DO PEDIDO</h2>
+<p id="solicitacao"></p>
+
+<h2>DOCUMENTOS ANEXOS</h2>
+<p id="documentos"></p>
+
+<p>
+Solicito a análise desta manifestação e o
+encaminhamento de resposta pelos canais oficiais
+da instituição responsável.
+</p>
+
+<p id="localdata"></p>
+
+<div class="assinatura">
+<p>________________________________________</p>
+<p>Assinatura do requerente</p>
+</div>
+
+<hr>
+<p style="font-size:10px;text-align:center">
+Água Justa — material independente e gratuito
+de orientação ao consumidor. Não representa
+a concessionária nem órgãos públicos.
+</p>
+
+<button onclick="window.print()">
+🖨️ Imprimir ou salvar em PDF
+</button>
+
+<button class="sec" onclick="voltarFormulario()">
+✏️ Voltar e corrigir informações
+</button>
+
+</section>
+
+</main>
+
+<script>
+const form=document.getElementById("form");
+const dataCampo=document.getElementById("data");
+
+dataCampo.value=new Date().toLocaleDateString(
+ "en-CA"
+);
+
+function valor(id){
+ return document.getElementById(id).value.trim();
+}
+
+function mostrar(id,texto){
+ document.getElementById(id).textContent=texto || "Não informado.";
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ if(!form.reportValidity()) return;
+
+ const tipo=valor("tipo");
+ const campos=[
+  ["Nome",valor("nome")],
+  ["CPF",valor("cpf")],
+  ["Endereço",valor("endereco")],
+  ["Ligação/RGI",valor("ligacao")],
+  ["Telefone",valor("telefone")],
+  ["E-mail",valor("email")],
+  ["Fatura/referência",valor("fatura")]
+ ];
+
+ mostrar("titulo",tipo);
+
+ const identificacao=document.getElementById("identificacao");
+ identificacao.replaceChildren();
+
+ campos.forEach(([nome,conteudo])=>{
+  const p=document.createElement("p");
+  const strong=document.createElement("strong");
+  strong.textContent=nome+": ";
+  p.append(strong,document.createTextNode(conteudo || "Não informado."));
+  identificacao.appendChild(p);
+ });
+
+ mostrar("fatos",valor("problema"));
+ mostrar("solicitacao",valor("pedido"));
+ mostrar("documentos",valor("anexos"));
+
+ const partes=valor("endereco").split(",");
+ const cidade=partes.length>1 ? partes.slice(-2).join(",") : valor("endereco");
+
+ mostrar("localdata",
+  cidade+" — "+new Date(
+   dataCampo.value+"T12:00:00"
+  ).toLocaleDateString("pt-BR")
+ );
+
+ document.getElementById("formulario").style.display="none";
+ document.getElementById("documento").style.display="block";
+
+ window.scrollTo(0,0);
+});
+
+function voltarFormulario(){
+ document.getElementById("documento").style.display="none";
+ document.getElementById("formulario").style.display="block";
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
